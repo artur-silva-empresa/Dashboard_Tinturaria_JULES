@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1D3557;
+  --color-brand-light: #E8EDF5;
+  --color-accent: #2563EB;
+  --color-accent-light: #EFF4FF;
+  
+  --color-brand-bg: #F4F6F9;
+  --color-brand-panel: #FFFFFF;
+  --color-brand-border: #E2E6ED;
+  --color-brand-border-light: #EEF1F6;
+  
+  --color-brand-text: #1A1F2E;
+  --color-brand-text-2: #5A6478;
+  --color-brand-text-3: #8C95A8;
+
+  --color-brand-ok: #059669;
+  --color-brand-ok-light: #ECFDF5;
+  --color-brand-warn: #D97706;
+  --color-brand-warn-light: #FFFBEB;
+  --color-brand-err: #DC2626;
+  --color-brand-err-light: #FEF2F2;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-text font-sans text-[14px];
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand-border);
+    border-radius: 20px;
+  }
+  .hover\:scrollbar-thumb-brand-text-3:hover::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand-text-3);
+  }
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: var(--color-brand-bg) !important;
+  }
+}
+
+body.pdf-exporting .print\:hidden {
+  display: none !important;
+}
+
+body.pdf-exporting {
+  background-color: var(--color-brand-bg) !important;
+}
